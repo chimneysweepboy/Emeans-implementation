@@ -1,7 +1,3 @@
-# To do:
-# - remove the hardcoded 3100
-
-
 import marimo
 
 __generated_with = "0.24.2"
@@ -40,7 +36,7 @@ def plot(X_coords):
 def implementation(X_coords):
     X = X_coords
     k = 64
-    no_points = 3100
+    no_points = len(X)
     T = 5
     B = 0.035 * (k ** 0.13) * (no_points ** 0.88) * (T ** 0.81)
     B = 2 ** round(np.log2(B))
@@ -73,7 +69,7 @@ def implementation(X_coords):
         S = C0 * N[:, None]
         t = 0
         a_0 = np.minimum(0.824 * (k ** -0.46) * (B ** 0.9)
-                         * (3100 ** -0.45) * (T ** -0.11), 1)
+                         * (no_points ** -0.45) * (T ** -0.11), 1)
         d = X.shape[1]
         n_external = np.zeros(k, np.float32)
         s_external = np.zeros((k, d), np.float32)
